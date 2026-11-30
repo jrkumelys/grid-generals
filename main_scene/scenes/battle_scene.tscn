@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://wck1lu52lol3"]
+
+[ext_resource type="Script" uid="uid://dv7km3rrddkt" path="res://main_scene/scripts/battle_controller.gd" id="1_qb1fy"]
+[ext_resource type="Resource" uid="uid://bgjr6sepctkql" path="res://resources/units/archer.tres" id="2_6nlnk"]
+[ext_resource type="PackedScene" uid="uid://dhk860wr06etg" path="res://board/scenes/board.tscn" id="3_6nlnk"]
+[ext_resource type="Script" uid="uid://dodmg8qp3u78j" path="res://ui/scripts/board_drop_zone.gd" id="4_nthcp"]
+[ext_resource type="PackedScene" uid="uid://b3lum5a1k7tv1" path="res://ui/scenes/card_ui.tscn" id="5_ju7ht"]
+[ext_resource type="Resource" uid="uid://b7igct3ohm4dj" path="res://resources/units/knight.tres" id="6_rviwc"]
+[ext_resource type="Resource" uid="uid://bs1d87dyian3d" path="res://resources/units/cannon.tres" id="7_rviwc"]
+
+[node name="BattleScene" type="Node" unique_id=624871117]
+
+[node name="BattleController" type="Node" parent="." unique_id=942561463 node_paths=PackedStringArray("board", "drop_zone")]
+script = ExtResource("1_qb1fy")
+board = NodePath("../Board")
+drop_zone = NodePath("../CanvasLayer/BoardDropZone")
+enemy_unit_data = ExtResource("2_6nlnk")
+
+[node name="Board" parent="." unique_id=975758656 instance=ExtResource("3_6nlnk")]
+position = Vector2(350, 50)
+grid_size = Vector2i(5, 5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1729521215]
+
+[node name="BoardDropZone" type="Control" parent="CanvasLayer" unique_id=1163093788 node_paths=PackedStringArray("board")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("4_nthcp")
+board = NodePath("../../Board")
+
+[node name="HandContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1781073777]
+custom_minimum_size = Vector2(0, 120)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="CardUI" parent="CanvasLayer/HandContainer" unique_id=443850477 instance=ExtResource("5_ju7ht")]
+layout_mode = 2
+unit_data = ExtResource("2_6nlnk")
+
+[node name="CardUI2" parent="CanvasLayer/HandContainer" unique_id=875461279 instance=ExtResource("5_ju7ht")]
+layout_mode = 2
+unit_data = ExtResource("6_rviwc")
+
+[node name="CardUI3" parent="CanvasLayer/HandContainer" unique_id=1125414088 instance=ExtResource("5_ju7ht")]
+layout_mode = 2
+unit_data = ExtResource("7_rviwc")

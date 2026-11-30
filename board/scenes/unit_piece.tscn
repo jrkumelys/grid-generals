@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c4oy8qm6hgoey"]
+
+[ext_resource type="Script" uid="uid://q5o1pxw0y2he" path="res://board/scripts/unit_piece.gd" id="1_b23s3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xt8a0"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="UnitPiece" type="Node2D" unique_id=1702711680]
+script = ExtResource("1_b23s3")
+
+[node name="Visual" type="Panel" parent="." unique_id=1193203414]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xt8a0")
+
+[node name="NameLabel" type="Label" parent="." unique_id=1757543298]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Unit
+Name"
+horizontal_alignment = 1
+vertical_alignment = 1

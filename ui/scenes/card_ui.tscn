@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3lum5a1k7tv1"]
+
+[ext_resource type="Script" uid="uid://cw42l2os17ea4" path="res://ui/scripts/card_ui.gd" id="1_qs8kc"]
+
+[node name="CardUI" type="PanelContainer" unique_id=443850477]
+custom_minimum_size = Vector2(100, 140)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qs8kc")
+
+[node name="NameLabel" type="Label" parent="." unique_id=1659345843]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "CardName"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dhk860wr06etg"]
+
+[ext_resource type="Script" uid="uid://dm8e4vaqccjab" path="res://board/scripts/board.gd" id="1_cpp4m"]
+[ext_resource type="PackedScene" uid="uid://c4oy8qm6hgoey" path="res://board/scenes/unit_piece.tscn" id="2_h7lhj"]
+
+[node name="Board" type="Node2D" unique_id=975758656 node_paths=PackedStringArray("units_container")]
+script = ExtResource("1_cpp4m")
+unit_piece_scene = ExtResource("2_h7lhj")
+units_container = NodePath("UnitsContainer")
+
+[node name="UnitsContainer" type="Node2D" parent="." unique_id=1373418062]

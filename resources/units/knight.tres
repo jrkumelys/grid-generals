@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://b7igct3ohm4dj"]
+
+[ext_resource type="Script" uid="uid://22w7v1h3enqd" path="res://resources/data/unit_data.gd" id="1_1hfx2"]
+
+[resource]
+script = ExtResource("1_1hfx2")
+unit_name = "Knight"
+max_hp = 3
+metadata/_custom_type_script = "uid://22w7v1h3enqd"
