@@ -1,8 +1,16 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bgjr6sepctkql"]
 
+[ext_resource type="Script" uid="uid://cw5k4ff6o1g8j" path="res://resources/data/behaviors/ranged_behavior.gd" id="1_ln5bf"]
 [ext_resource type="Script" uid="uid://22w7v1h3enqd" path="res://resources/data/unit_data.gd" id="1_nar3q"]
+
+[sub_resource type="Resource" id="Resource_rviwc"]
+script = ExtResource("1_ln5bf")
+min_range = 2
+max_range = 99
+metadata/_custom_type_script = "uid://cw5k4ff6o1g8j"
 
 [resource]
 script = ExtResource("1_nar3q")
 unit_name = "Archer"
+behavior = SubResource("Resource_rviwc")
 metadata/_custom_type_script = "uid://22w7v1h3enqd"

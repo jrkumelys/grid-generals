@@ -2,23 +2,39 @@
 
 [ext_resource type="Script" uid="uid://dv7km3rrddkt" path="res://main_scene/scripts/battle_controller.gd" id="1_qb1fy"]
 [ext_resource type="Resource" uid="uid://bgjr6sepctkql" path="res://resources/units/archer.tres" id="2_6nlnk"]
+[ext_resource type="Script" uid="uid://c6cejg0fnb8ye" path="res://control/scripts/battle_simulator.gd" id="2_256bl"]
+[ext_resource type="Script" uid="uid://22w7v1h3enqd" path="res://resources/data/unit_data.gd" id="2_aerfv"]
 [ext_resource type="PackedScene" uid="uid://dhk860wr06etg" path="res://board/scenes/board.tscn" id="3_6nlnk"]
 [ext_resource type="Script" uid="uid://dodmg8qp3u78j" path="res://ui/scripts/board_drop_zone.gd" id="4_nthcp"]
 [ext_resource type="PackedScene" uid="uid://b3lum5a1k7tv1" path="res://ui/scenes/card_ui.tscn" id="5_ju7ht"]
 [ext_resource type="Resource" uid="uid://b7igct3ohm4dj" path="res://resources/units/knight.tres" id="6_rviwc"]
 [ext_resource type="Resource" uid="uid://bs1d87dyian3d" path="res://resources/units/cannon.tres" id="7_rviwc"]
+[ext_resource type="Script" uid="uid://dvgpdoq7qmhxj" path="res://ui/scripts/turn_order_ui.gd" id="8_ry7my"]
 
 [node name="BattleScene" type="Node" unique_id=624871117]
 
-[node name="BattleController" type="Node" parent="." unique_id=942561463 node_paths=PackedStringArray("board", "drop_zone")]
+[node name="BattleController" type="Node" parent="." unique_id=942561463 node_paths=PackedStringArray("board", "simulator", "drop_zone", "turn_order_ui", "hand_container", "start_button", "reset_button", "status_label")]
 script = ExtResource("1_qb1fy")
 board = NodePath("../Board")
+simulator = NodePath("../BattleSimulator")
 drop_zone = NodePath("../CanvasLayer/BoardDropZone")
-enemy_unit_data = ExtResource("2_6nlnk")
+turn_order_ui = NodePath("../CanvasLayer/TurnOrderUI")
+hand_container = NodePath("../CanvasLayer/HandContainer")
+card_scene = ExtResource("5_ju7ht")
+start_button = NodePath("../CanvasLayer/StartButton")
+reset_button = NodePath("../CanvasLayer/ResetButton")
+status_label = NodePath("../CanvasLayer/StatusLabel")
+starting_deck = Array[ExtResource("2_aerfv")]([ExtResource("2_6nlnk"), ExtResource("2_6nlnk"), ExtResource("6_rviwc"), ExtResource("6_rviwc"), ExtResource("7_rviwc"), ExtResource("7_rviwc")])
+enemy_pool = Array[ExtResource("2_aerfv")]([ExtResource("2_6nlnk"), ExtResource("6_rviwc"), ExtResource("7_rviwc")])
+
+[node name="BattleSimulator" type="Node" parent="." unique_id=2033067924 node_paths=PackedStringArray("board")]
+script = ExtResource("2_256bl")
+board = NodePath("../Board")
+metadata/_custom_type_script = "uid://c6cejg0fnb8ye"
 
 [node name="Board" parent="." unique_id=975758656 instance=ExtResource("3_6nlnk")]
 position = Vector2(350, 50)
-grid_size = Vector2i(5, 5)
+grid_size = Vector2i(4, 5)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1729521215]
 
@@ -29,7 +45,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
+mouse_filter = 2
 script = ExtResource("4_nthcp")
 board = NodePath("../../Board")
 
@@ -41,15 +57,34 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 
-[node name="CardUI" parent="CanvasLayer/HandContainer" unique_id=443850477 instance=ExtResource("5_ju7ht")]
-layout_mode = 2
-unit_data = ExtResource("2_6nlnk")
+[node name="TurnOrderUI" type="VBoxContainer" parent="CanvasLayer" unique_id=789310849]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 280.0
+offset_bottom = 450.0
+script = ExtResource("8_ry7my")
 
-[node name="CardUI2" parent="CanvasLayer/HandContainer" unique_id=875461279 instance=ExtResource("5_ju7ht")]
-layout_mode = 2
-unit_data = ExtResource("6_rviwc")
+[node name="StartButton" type="Button" parent="CanvasLayer" unique_id=837069064]
+offset_left = 920.0
+offset_top = 50.0
+offset_right = 1060.0
+offset_bottom = 95.0
+text = "Start"
 
-[node name="CardUI3" parent="CanvasLayer/HandContainer" unique_id=1125414088 instance=ExtResource("5_ju7ht")]
-layout_mode = 2
-unit_data = ExtResource("7_rviwc")
+[node name="ResetButton" type="Button" parent="CanvasLayer" unique_id=99518188]
+offset_left = 920.0
+offset_top = 110.0
+offset_right = 1060.0
+offset_bottom = 155.0
+text = "Reset"
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer" unique_id=1099658198]
+offset_left = 350.0
+offset_top = 15.0
+offset_right = 830.0
+offset_bottom = 45.0
+text = "Status"
+horizontal_alignment = 1
+vertical_alignment = 1

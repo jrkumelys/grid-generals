@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4oy8qm6hgoey"]
 
 [ext_resource type="Script" uid="uid://q5o1pxw0y2he" path="res://board/scripts/unit_piece.gd" id="1_b23s3"]
+[ext_resource type="Script" uid="uid://bhc17sp5rh347" path="res://board/scripts/unit_drag_handle.gd" id="2_tiq7h"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xt8a0"]
 bg_color = Color(1, 1, 1, 1)
@@ -26,7 +27,33 @@ offset_right = 30.0
 offset_bottom = 30.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
-text = "Unit
-Name"
+text = "Name"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="HPLabel" type="Label" parent="." unique_id=780460627]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 9.0
+offset_right = 20.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "HP: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnitDragHandle" type="Control" parent="." unique_id=844105709]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+script = ExtResource("2_tiq7h")
